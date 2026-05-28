@@ -1,0 +1,26 @@
+package com.stackroute.summaryapp.config;
+
+public class SecurityConfig {
+
+	@Bean
+	public PasswordEncoder getencoder()
+	{
+		return new BCryptPasswordEncoder();
+	}
+	
+	
+	@Bean
+	public UserDetailsService users(PasswordEncoder encoder) {
+		UserDetails user = User.builder()
+			.username("Mary")
+			.password(encoder.encode("password"))
+			.roles("MANAGER","USER")
+			.build();
+		UserDetails admin = User.builder()
+			.username("Ram")
+			.password(encoder.encode("pass123"))
+			.roles("ADMIN")
+			.build();
+		return new InMemoryUserDetailsManager(user, admin);
+	}
+}
